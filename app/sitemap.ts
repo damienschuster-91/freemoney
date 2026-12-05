@@ -1,6 +1,5 @@
 import { MetadataRoute } from "next"
 import { SCHOLARSHIPS, LOCAL_DATA, ALL_TAGS } from "@/lib/data"
-import { getAllPosts } from "@/lib/blog"
 import { SITE_URL } from "@/lib/utils"
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -11,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/scholarships`, lastModified: now, changeFrequency: "weekly",  priority: 0.9 },
     { url: `${SITE_URL}/local`,        lastModified: now, changeFrequency: "weekly",  priority: 0.8 },
     { url: `${SITE_URL}/trades`,       lastModified: now, changeFrequency: "weekly",  priority: 0.8 },
-    { url: `${SITE_URL}/blog`,         lastModified: now, changeFrequency: "weekly",  priority: 0.8 },
     { url: `${SITE_URL}/about`,        lastModified: now, changeFrequency: "monthly", priority: 0.4 },
   ]
 
@@ -73,12 +71,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }]
   })
 
-  const blogPages: MetadataRoute.Sitemap = getAllPosts().map(p => ({
-    url: `${SITE_URL}/blog/${p.slug}`,
-    lastModified: p.reviewed ? new Date(p.reviewed) : p.date ? new Date(p.date) : now,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }))
+  // The blog moved to collegegrad.com/financial-aid (see next.config.js); its old addresses redirect.
+  const blogPages: MetadataRoute.Sitemap = []
 
   return [
     ...staticPages,

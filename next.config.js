@@ -36,6 +36,19 @@ function getTradeRedirects() {
   })
 }
 
+// 2026-12: the blog moved to collegegrad.com/financial-aid. Each old address
+// answers with a permanent redirect to the same article there. The article
+// files stay in content/blog so the move can be undone by removing this.
+const CG_AID = 'https://collegegrad.com/financial-aid'
+function getBlogRedirects() {
+  const dir = path.join(__dirname, 'content', 'blog')
+  const posts = fs.readdirSync(dir).filter(f => f.endsWith('.md')).map(f => f.replace(/\.md$/, ''))
+  return [
+    { source: '/blog', destination: CG_AID, permanent: true },
+    ...posts.map(slug => ({ source: `/blog/${slug}`, destination: `${CG_AID}/${slug}`, permanent: true })),
+  ]
+}
+
 const nextConfig = {
   optimizeFonts: false,
   async redirects() {
@@ -48,6 +61,7 @@ const nextConfig = {
         permanent: true,
       },
       ...tradeRedirects,
+      ...getBlogRedirects(),
     ]
   },
   async headers() {
