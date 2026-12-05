@@ -13,7 +13,7 @@ export default function Navbar() {
     { href: "/local",        label: "📍 Local" },
     { href: "/scholarships", label: "🎓 Scholarships" },
     { href: "/trades",       label: "🔧 Trades" },
-    { href: "/blog",         label: "✍️ Blog" },
+    { href: "https://collegegrad.com/financial-aid", label: "✍️ Guides" },
     { href: "/about",        label: "About" },
   ]
 

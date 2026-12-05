@@ -43,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="footer-links">
               <a href="/scholarships">Scholarships</a>
               <a href="/local">Local Foundations</a>
-              <a href="/blog">Blog</a>
+              <a href="https://collegegrad.com/financial-aid">Guides</a>
               <a href="/about">About</a>
             </div>
           </div>
